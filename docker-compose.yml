@@ -1,0 +1,30 @@
+# docker compose up --build                  website, AI service and Qdrant
+# docker compose --profile gpu up --build    also the Chatterbox voice (needs an NVIDIA GPU;
+#                                            set CHATTERBOX_URL=http://tts:8100 and CHATTERBOX_KEY in .env)
+services:
+  web:
+    build: { context: ., dockerfile: server/Dockerfile }
+    env_file: .env
+    environment: { PORT: 3000, AI_URL: "http://ai:8000" }
+    ports: ["${PORT:-3000}:3000"]
+    depends_on: [ai]
+    restart: unless-stopped
+  ai:
+    build: ./ai-service
+    env_file: .env
+    environment: { DATA_DIR: /data, QDRANT_URL: "http://qdrant:6333" }
+    volumes: ["ai-data:/data"]
+    depends_on: [qdrant]
+    restart: unless-stopped
+  qdrant:
+    image: qdrant/qdrant:v1.16.3
+    volumes: ["qdrant-data:/qdrant/storage"]
+    restart: unless-stopped
+  tts:
+    profiles: [gpu]
+    build: ./tts-service
+    environment: { TTS_API_KEY: "${CHATTERBOX_KEY:-}", REFERENCE_VOICE: "${REFERENCE_VOICE:-}" }
+    volumes: ["tts-models:/root/.cache/huggingface", "./voices:/voices:ro"]
+    deploy: { resources: { reservations: { devices: [{ driver: nvidia, count: 1, capabilities: [gpu] }] } } }
+    restart: unless-stopped
+volumes: { ai-data: , qdrant-data: , tts-models: }

@@ -1,0 +1,17 @@
+.env
+node_modules/
+dist/
+.venv/
+__pycache__/
+.pytest_cache/
+.tmp/
+ai-service/data/
+ai-service/models/
+tts-service/models/
+tts-service/cache/
+evaluation/results.json
+*.wav
+*.mp3
+
+# The project report stays private: it can contain personal details.
+*.docx

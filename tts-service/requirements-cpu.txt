@@ -1,0 +1,20 @@
+# Used by `npm run setup:voice`, which then adds chatterbox-tts itself without its unused web demo (gradio).
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.6.0+cpu
+torchaudio==2.6.0+cpu
+numpy>=1.26,<2
+librosa==0.11.0
+s3tokenizer
+transformers==5.2.0
+diffusers==0.29.0
+conformer==0.3.2
+safetensors==0.5.3
+spacy-pkuseg
+pykakasi==2.3.0
+pyloudnorm
+omegaconf
+pydub
+resemble-perth @ git+https://github.com/resemble-ai/Perth.git@ff1c8ac55a976971245cdd53c18d6131ca00d993
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+huggingface_hub

@@ -1,0 +1,22 @@
+[
+  {"q": "బీటెక్ మొదటి సంవత్సరం ట్యూషన్ ఫీజు ఎంత?", "file": "fees-and-scholarships-te.pdf", "page": 1, "expect": "85,000"},
+  {"q": "మేనేజ్‌మెంట్ కోటా ఫీజు ఎంత?", "file": "fees-and-scholarships-te.pdf", "page": 1, "expect": "1,40,000"},
+  {"q": "ఫీజు ఆలస్యంగా కడితే ఏమవుతుంది?", "file": "fees-and-scholarships-te.pdf", "page": 1, "expect": "50"},
+  {"q": "కాలేజ్ బస్సు కి ఎంత కట్టాలి?", "file": "fees-and-scholarships-te.pdf", "page": 2, "expect": "24,000"},
+  {"q": "స్కాలర్‌షిప్ కి ఏ పత్రాలు కావాలి?", "file": "fees-and-scholarships-te.pdf", "page": 3, "expect": "ఆదాయ"},
+  {"q": "స్కాలర్‌షిప్ దరఖాస్తు చివరి తేదీ ఎప్పుడు?", "file": "fees-and-scholarships-te.pdf", "page": 3, "expect": "30"},
+  {"q": "హాస్టల్ ఫీజు ఎంత?", "file": "hostel-and-library-rules-te.pdf", "page": 1, "expect": "95,000"},
+  {"q": "రాత్రి ఎన్ని గంటల లోపు హాస్టల్ కి రావాలి?", "file": "hostel-and-library-rules-te.pdf", "page": 2, "expect": "9:00"},
+  {"q": "లైబ్రరీ నుండి ఎన్ని పుస్తకాలు తీసుకోవచ్చు?", "file": "hostel-and-library-rules-te.pdf", "page": 3, "expect": "4"},
+  {"q": "లైబ్రరీ టైమింగ్స్ ఏంటి?", "file": "hostel-and-library-rules-te.pdf", "page": 3, "expect": "8:30"},
+  {"q": "పరీక్ష రాయడానికి ఎంత హాజరు ఉండాలి?", "file": "academic-regulations-te.pdf", "page": 1, "expect": "75%"},
+  {"q": "పాస్ అవ్వడానికి ఎన్ని మార్కులు రావాలి?", "file": "academic-regulations-te.pdf", "page": 2, "expect": "40"},
+  {"q": "క్లాసులు ఎన్ని గంటలకు మొదలవుతాయి?", "file": "academic-regulations-te.pdf", "page": 3, "expect": "9:30"},
+  {"q": "CSE లో ఎన్ని సీట్లు ఉన్నాయి?", "file": "admissions-and-placements-en.pdf", "page": 1, "expect": "180", "needs_llm": true},
+  {"q": "ప్లేస్‌మెంట్స్ కి ఎంత CGPA కావాలి?", "file": "admissions-and-placements-en.pdf", "page": 2, "expect": "7", "needs_llm": true},
+  {"q": "ఈ రోజు హైదరాబాద్‌లో వాతావరణం ఎలా ఉంది?", "answerable": false},
+  {"q": "భారతదేశ ప్రధానమంత్రి ఎవరు?", "answerable": false},
+  {"q": "బిర్యానీ ఎలా వండాలి?", "answerable": false},
+  {"q": "ప్రిన్సిపాల్ గారి ఫోన్ నంబర్ ఎంత?", "answerable": false},
+  {"q": "కాలేజ్‌లో ఎంబీఏ కోర్సు ఫీజు ఎంత?", "answerable": false}
+]
