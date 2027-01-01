@@ -81,6 +81,10 @@ def _say_number(raw: str) -> str:
     return f"{words} పాయింట్ {' '.join(_UNITS[int(d)] for d in fraction)}" if fraction else words
 
 
+def _say_digits(m: re.Match) -> str:
+    return " ".join(_UNITS[int(d)] for d in m[0] if d.isdigit())
+
+
 def _say_date(m: re.Match) -> str:
     day, month, year = int(m[1]), int(m[2]), int(m[3])
     if not (1 <= month <= 12 and 1 <= day <= 31):
@@ -102,7 +106,9 @@ def to_spoken(text: str) -> str:
     text = clean(text)
     text = re.sub(r"\[\d+\]", "", text)               # citation markers
     text = re.sub(r"[*_#`•]", "", text)
-    text = re.sub(r"\b(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})\b", _say_date, text)
+    text = re.sub(r"(?<!\d)(\d{1,2})[-/.](\d{1,2})[-/.]((?:19|20)\d\d)(?!\d)", _say_date, text)
+    text = re.sub(r"\b0\d{2,4}-\d{6,8}\b|(?<=- )\d{6}\b", _say_digits, text)        # phone numbers, PIN codes
+    text = re.sub(r"\b(\d{1,3})-(\d{1,3})-(\d{1,5})\b", r"\1, \2, \3", text)     # Hyderabad door numbers
     text = re.sub(r"\b(\d{1,2}):(\d{2})(?=(\s*గంటల)?)", _say_time, text)
     text = re.sub(r"(నిమిషాల|గంటల)\s*గంటల", r"\1", text)
     text = re.sub(rf"(?:₹|\bRs\.?|రూ\.)\s*({_NUM})(?:/-)?(\s*రూపాయల?ు?)?",

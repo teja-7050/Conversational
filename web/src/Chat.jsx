@@ -1,14 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ask, request } from "./api.js";
 import { usePlayer, useRecorder } from "./audio.js";
-import Ikat from "./Ikat.jsx";
-import { TEXT } from "./text.js";
+import { TEXT as t } from "./text.js";
 
 const STAGE_OF_NODE = { understand_query: "understand", rewrite_query: "understand", retrieve: "retrieve", generate: "generate", validate: "validate" };
 const NEXT_STAGE = { stt: "understand", understand: "retrieve", retrieve: "generate", generate: "validate" };
 
 export default function Chat() {
-  const [language, setLanguage] = useState(() => localStorage.getItem("language") || "te");
   const [turns, setTurns] = useState([]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
@@ -17,12 +15,6 @@ export default function Chat() {
   const end = useRef(null);
   const current = useRef(null);
   const player = usePlayer();
-  const t = TEXT[language];
-
-  useEffect(() => {
-    document.documentElement.lang = language;
-    localStorage.setItem("language", language);
-  }, [language]);
 
   useEffect(() => {
     let timer;
@@ -92,61 +84,70 @@ export default function Chat() {
   };
 
   return (
-    <div className={`chat-page ${turns.length ? "talking" : ""}`}>
-      <header className="masthead">
-        <div className="bar">
-          <strong>{status?.org ?? "\u00a0"}</strong>
-          <button className="quiet" lang={language === "te" ? "en" : "te"} onClick={() => setLanguage(language === "te" ? "en" : "te")}>{t.other}</button>
-        </div>
-        <h1 lang="te">{t.title}</h1>
-        <p>{t.intro}</p>
+    <div className="chat-page">
+      <header className="top">
+        <a className="brand" href="/"><b>KMIT</b><span>Voice assistant</span></a>
+        {turns.length > 0 && <button className="quiet" onClick={clear} disabled={busy}>{t.clear}</button>}
       </header>
 
-      <form className="ask" onSubmit={sendText}>
-        <Ikat active={mic.recording} level={mic.level} />
-        <button type="button" className={`mic ${mic.recording ? "on" : ""}`} disabled={!micReady || (busy && !mic.recording)}
-          onClick={() => { if (mic.recording) mic.stop(); else { player.stop(); mic.start(); } }}>
-          <MicIcon stop={mic.recording} />
-          <span>{mic.recording ? t.stop : t.speak}</span>
-        </button>
-        <div className="type-row">
-          <input id="question" value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={500} autoComplete="off"
-            lang="te" placeholder={mic.recording ? `${t.listening}…` : t.placeholder} aria-label={t.placeholder} disabled={mic.recording} />
-          <button disabled={!draft.trim() || busy}>{t.send}</button>
-        </div>
-        {status && !micReady && <p className="hint">{t.micOff}</p>}
-      </form>
-
       <main>
-        {notice && <p className="notice" role="alert">{t.errors[notice] || t.errors.failed}</p>}
-        {status?.llm === "offline" && <p className="notice">{t.offline}</p>}
-        {status?.documents === 0 && <p className="notice">{t.noDocuments}</p>}
-        {turns.length === 0 ? (
-          <ul className="examples" lang="te">
-            {t.examples.map((question) => (
-              <li key={question}><button disabled={busy || !status} onClick={() => submit({ text: question })}>{question}</button></li>
-            ))}
-          </ul>
-        ) : (
-          <>
-            <button className="clear" onClick={clear} disabled={busy}>{t.clear}</button>
+        <div className="column">
+          {notice && <p className="notice" role="alert">{t.errors[notice] || t.errors.failed}</p>}
+          {status?.llm === "offline" && <p className="notice">{t.offline}</p>}
+          {status?.documents === 0 && <p className="notice">{t.noDocuments}</p>}
+          {turns.length === 0 ? (
+            <section className="welcome">
+              <h1>{t.title}</h1>
+              <p>{t.intro}</p>
+              <ul className="examples">
+                {t.examples.map((question) => (
+                  <li key={question}><button disabled={busy || !status} onClick={() => submit({ text: question })}>{question}</button></li>
+                ))}
+              </ul>
+            </section>
+          ) : (
             <ol className="turns" aria-live="polite">
-              {turns.map((turn) => <Turn key={turn.id} turn={turn} t={t} player={player} />)}
+              {turns.map((turn) => <Turn key={turn.id} turn={turn} player={player} />)}
             </ol>
-          </>
-        )}
-        <div ref={end} />
+          )}
+          <div ref={end} />
+        </div>
       </main>
+
+      <footer>
+        <form className="ask column" onSubmit={sendText}>
+          {mic.recording ? (
+            <div className="listening" role="status"><Meter level={mic.level} /><span>{t.listening}</span></div>
+          ) : (
+            <input id="question" value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={500} autoComplete="off"
+              placeholder={t.placeholder} aria-label={t.placeholder} />
+          )}
+          {draft.trim() && !mic.recording ? <button disabled={busy}>{t.send}</button> : (
+            <button type="button" className={`mic ${mic.recording ? "on" : ""}`} disabled={!micReady || (busy && !mic.recording)}
+              onClick={() => { if (mic.recording) mic.stop(); else { player.stop(); mic.start(); } }}>
+              <MicIcon stop={mic.recording} />
+              <span>{mic.recording ? t.stop : t.speak}</span>
+            </button>
+          )}
+        </form>
+        <p className="column small">{status && !micReady ? t.micOff : t.disclaimer}</p>
+      </footer>
     </div>
   );
 }
 
-function Turn({ turn, t, player }) {
+/** Bars that follow the speaker's loudness. */
+function Meter({ level }) {
+  const shape = [0.4, 0.7, 1, 0.8, 0.55, 0.9, 0.5];
+  return <span className="meter" aria-hidden="true">{shape.map((size, i) => <i key={i} style={{ transform: `scaleY(${0.15 + 0.85 * size * level})` }} />)}</span>;
+}
+
+function Turn({ turn, player }) {
   const isPlaying = player.playing === turn.id;
   return (
     <li>
-      <p className="question" lang="te">{turn.question || "…"}</p>
-      {turn.stage && <Progress stage={turn.stage} t={t} />}
+      <p className="question">{turn.question || "…"}</p>
+      {turn.stage && <Progress stage={turn.stage} />}
       {turn.answer && <p className={`answer ${turn.outcome === "fallback" ? "unsure" : ""}`} lang="te">{turn.answer}</p>}
       {turn.error && <p className="notice" role="alert">{t.errors[turn.error] || t.errors.failed}</p>}
       {turn.answer && (
@@ -156,7 +157,7 @@ function Turn({ turn, t, player }) {
               {isPlaying ? t.pause : t.play}
             </button>
           )}
-          {turn.voicing && !isPlaying && <span className="voicing">{t.voicing}…</span>}
+          {turn.voicing && !isPlaying && <span className="voicing">{t.voicing}</span>}
           {turn.citations.map((c) => (
             <details key={c.doc_id + c.page}>
               <summary>{t.sources}: {c.file}, {t.page} {c.page}</summary>
@@ -171,7 +172,7 @@ function Turn({ turn, t, player }) {
   );
 }
 
-function Progress({ stage, t }) {
+function Progress({ stage }) {
   const names = Object.keys(t.stages).filter((name) => name !== "stt" || stage === "stt");
   const current = names.indexOf(stage);
   return (
@@ -185,7 +186,7 @@ function Progress({ stage, t }) {
 
 function MicIcon({ stop }) {
   return (
-    <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
       {stop ? <rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" /> : (
         <>
           <rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor" />

@@ -1,9 +1,11 @@
-# Telugu college assistant
+# KMIT voice assistant
 
-A voice assistant that answers Telugu questions from a college's own PDFs, shows the source page, and speaks the
+A student project: a voice assistant that answers questions about KMIT in Telugu from PDF documents, shows the source page, and speaks the
 answer. If the documents do not contain the answer, it says so.
 
-The PDFs in `sample-pdfs` describe a **fictional** college. Replace them with real documents before real use.
+`kmit-pdfs` holds facts collected from kmit.in on 1 January 2027, each with its source page. Add them on the admin page.
+Confirm fees and dates with the college: this is not an official KMIT service. `sample-pdfs` describes a **fictional**
+college and is used only by the tests and the evaluation.
 
 ## Run it
 

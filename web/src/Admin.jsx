@@ -14,8 +14,7 @@ export default function Admin() {
   const [message, setMessage] = useState(null);
 
   useEffect(() => {
-    document.title = "Admin";
-    document.documentElement.lang = "en";
+    document.title = "KMIT assistant admin";
   }, []);
 
   const load = useCallback(async () => {

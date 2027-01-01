@@ -1,5 +1,5 @@
 import "@fontsource-variable/anek-telugu";
-import "@fontsource/ramabhadra";
+import "@fontsource-variable/figtree";
 import "./styles.css";
 import { createRoot } from "react-dom/client";
 import Admin from "./Admin.jsx";

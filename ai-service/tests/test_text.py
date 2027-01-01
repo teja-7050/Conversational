@@ -35,3 +35,9 @@ def test_sentences_keep_decimals_and_titles():
 def test_long_sentences_are_cut_for_speech():
     pieces = split_for_speech("విద్యార్థులు సమయానికి రావాలి, " * 30)
     assert len(pieces) > 1 and max(map(len, pieces)) <= 221
+
+
+def test_phone_numbers_and_addresses_are_not_read_as_ranges():
+    spoken = to_spoken("ఫోన్ 040-23261407. చిరునామా 3-5-1026, హైదరాబాద్ - 500029.")
+    assert "జూలై ముప్పై ఒకటి" in to_spoken("31-07-2026న ప్రకటించారు")
+    assert "మే" not in spoken and "నుండి" not in spoken and "కోట్ల" not in spoken and "లక్షల" not in spoken

@@ -24,7 +24,7 @@ for _folder in (UPLOADS_DIR, AUDIO_DIR):
 # Shared secret between the Node server and this service.
 INTERNAL_KEY = _get("INTERNAL_KEY")
 
-ORG_NAME = _get("ORG_NAME", "డెమో ఇంజనీరింగ్ కాలేజ్")
+ORG_NAME = _get("ORG_NAME", "KMIT")
 
 # Language model: any OpenAI-compatible endpoint. Empty key = offline extractive mode.
 LLM_BASE_URL = _get("LLM_BASE_URL", "https://api.deepseek.com").rstrip("/")
